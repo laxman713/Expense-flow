@@ -46,7 +46,8 @@ function getInitialExpense() {
         title: "",
         amount: "",
         ...getCurrentDateTime(),
-        description: ""
+        description: "",
+        location:""
     };
 }
 
@@ -54,6 +55,8 @@ function getInitialExpense() {
 
 
 function AddExpense() {
+
+    const [loc, setLoc] = useState("");
     const [isOpen, setIsOpen] = useState(false);
 
     const [expense, setExpense] = useState(getInitialExpense);
@@ -84,7 +87,8 @@ function AddExpense() {
             amount: editExpense.amount,
             date: editExpense.date?.slice(0, 10),
             time: editExpense.time?.slice(0, 5),
-            description: editExpense.description
+            description: editExpense.description,
+            location:editExpense.location,
         });
     }
 }, [editExpense]);
@@ -220,6 +224,8 @@ function AddExpense() {
                                                 <i className="bi bi-clock"></i>
                                             </span>
 
+
+
                                             <input
                                                 type="time"
                                                 className="form-control"
@@ -227,6 +233,18 @@ function AddExpense() {
                                                 value={expense.time}
                                                 onChange={handleChange}
                                                 required
+                                            />
+                                        </div>
+                                        <div className="mb-3">
+                                            <label className="form-label">Location</label>
+
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                name="location"
+                                                placeholder="Enter expense location"
+                                                value={expense.location}
+                                                onChange={handleChange}
                                             />
                                         </div>
 

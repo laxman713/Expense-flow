@@ -18,7 +18,8 @@ const expenseServiceFun =async (expenseId,userId,updatedData) =>{
     category: updatedData.category,
     date: updatedData.date,
     time: updatedData.time,
-    description: updatedData.description
+    description: updatedData.description,
+    location:updatedData.location,
     })
     return existingExpense;
 }

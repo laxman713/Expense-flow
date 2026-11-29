@@ -1,6 +1,6 @@
 const expenseTable = require("../createTables/expenseTable");
 
-const insertExpense = async (title,amount,category,date,time,description,userId)=>{
+const insertExpense = async (title,amount,category,date,time,description,userId,location)=>{
     const entryExpense = await expenseTable.create({
         Title:title,
         amount:amount,
@@ -8,7 +8,8 @@ const insertExpense = async (title,amount,category,date,time,description,userId)
         date:date,
         time:time,
         description:description,
-        userId:userId
+        userId:userId,
+        location:location,
     })
     return entryExpense;
 } 

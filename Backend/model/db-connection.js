@@ -1,16 +1,25 @@
-const {Sequelize}= require('sequelize');
+require("dotenv").config();
 
-const sequelize = new Sequelize('expenseFlow','root','Laxmanaliasbunny*525',{
-   host: "localhost",
-   dialect: "mysql",
-   logging : false
-});
+const { Sequelize } = require("sequelize");
 
-(async ()=>{try{
- await sequelize.authenticate();
- console.log("connection established");
-}catch(err){
-    console.log(err)
-}})();
+const sequelize = new Sequelize(
+    process.env.DB_NAME,
+    process.env.DB_USER,
+    process.env.DB_PASSWORD,
+    {
+        host: process.env.DB_HOST,
+        dialect: "mysql",
+        logging: false
+    }
+);
+
+(async () => {
+    try {
+        await sequelize.authenticate();
+        console.log("connection established");
+    } catch (err) {
+        console.log(err);
+    }
+})();
 
 module.exports = sequelize;

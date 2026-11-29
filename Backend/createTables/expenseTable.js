@@ -33,7 +33,11 @@ time:{
 description:{
     type:DataTypes.TEXT,
    
-}
+    },
+     location: {
+        type: DataTypes.STRING,
+        allowNull: true
+    }
 
 
 },{

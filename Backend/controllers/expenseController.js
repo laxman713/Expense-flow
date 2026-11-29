@@ -2,7 +2,7 @@ const expenseServices = require("../services/expenseService")
 const { generateCategory } = require("../services/aiService");
 
 const expenseControllerfun = async (req,res)=>{
-    const {title,amount,date,time,description} = req.body;
+    const {title,amount,date,time,description,location} = req.body;
     const category = await generateCategory(title);
     console.log("AI generated category:", category);
    const userId = req.user.userId;

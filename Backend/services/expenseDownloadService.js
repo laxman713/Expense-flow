@@ -16,7 +16,6 @@ const sanitizeCSV = (value) => {
     return value;
 };
 
-
 const expenseDownload = async (userId, year, month) => {
 
     const whereCondition = {
@@ -81,6 +80,14 @@ const expenseDownload = async (userId, year, month) => {
         {
             label: "Time",
             value: "time"
+        },
+        {
+            label: "Location",
+            value: (expense) => {
+                return sanitizeCSV(
+                    expense.location || "Not specified"
+                );
+            }
         },
         {
             label: "Description",
