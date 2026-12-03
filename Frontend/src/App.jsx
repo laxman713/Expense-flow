@@ -7,6 +7,7 @@ import AddExpense from './Pages/addExpense';
 import ViewReports from "./Pages/viewReports";
 import Leaderboard from './Pages/LeaderBoard';
 import ResetPassword from './Pages/ResetPassword';
+import Home from './Pages/HomePage';
 function App() {
   
 
@@ -20,6 +21,7 @@ function App() {
       <Route path="/view-reports" element={<ViewReports />} />
       <Route path="/leaderboard" element={<Leaderboard/>}/>
       <Route path="/reset-password/:token" element={<ResetPassword />}/>
+      <Route path="/" element={<Home />} />
       </Routes>
 
      </BrowserRouter>

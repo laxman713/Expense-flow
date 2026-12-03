@@ -19,9 +19,7 @@ const leadBoardRoutes = require("./routes/leadBoardRoute");
 app.use(cors({
     origin: "http://localhost:5173"
 }))
-app.get('/',(req,res)=>{
-    res.send("This is home page")
-})
+
 app.use(express.json());
 app.use(express.static(
     path.join(__dirname, "../frontend/dist")

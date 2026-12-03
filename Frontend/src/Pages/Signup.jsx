@@ -1,5 +1,5 @@
 import "../Styles/Signup.css"
-import expenseImage from "../assets/Expense_trcker.png"
+import expenseImage from "../assets/Expense_tracker.png"
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { useState } from "react";
 import createUser from "../services/postService"
