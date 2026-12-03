@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import expenseImage from "../assets/Expense_tracker.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -8,6 +9,7 @@ import axios from "axios";
 
 function Signin() {
 
+    const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
@@ -36,7 +38,7 @@ function Signin() {
             console.log("Token received:", !!result.token);
 
             sessionStorage.setItem("token", result.token);
-
+            navigate("/addExpense");
             console.log(
                 "Token stored:",
                 !!sessionStorage.getItem("token")

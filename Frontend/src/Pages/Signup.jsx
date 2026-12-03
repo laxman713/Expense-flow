@@ -3,9 +3,11 @@ import expenseImage from "../assets/Expense_tracker.png"
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { useState } from "react";
 import createUser from "../services/postService"
+import { useNavigate } from "react-router-dom";
 
 
 function Signup() {
+    const navigate = useNavigate();
 
 const [name, setName] = useState("");
 const [email, setEmail] = useState("");
@@ -37,7 +39,7 @@ async function handleSubmit(e) {
     try{
     const result =await createUser(name,email,password);
           console.log(result.message);
-
+        navigate("/signin");
     }catch (err) {
     if (err.response?.status === 409) {
         console.log("Email already exists");
