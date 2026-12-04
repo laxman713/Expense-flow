@@ -1,18 +1,13 @@
-// const { GoogleGenAI } = require("@google/genai");
 
-// console.log("Gemini API key loaded:", Boolean(process.env.GEMINI_API_KEY));
-
-// const ai = new GoogleGenAI({
-//     apiKey: process.env.GEMINI_API_KEY
-// });
 const axios = require("axios");
-
-const generateCategory = async (title) => {
+const logError = require("../utils/errorLogger");
+const generateCategory = async (title,description) => {
     try {
         const prompt = `
             I am building an expense tracker application.
 
             The expense title is: "${title}"
+            and description is :${description}
 
             Identify the most appropriate expense category.
 
@@ -39,29 +34,13 @@ const generateCategory = async (title) => {
         timeout: 15000
     })       
 
-        const category = response.data.choices[0].message.content.trim();        console.log(category);
+        const category = response.data.choices[0].message.content.trim();       
         return category;
 
     } catch (err) {
-        console.log("AI categorization failed:", err.message);
-        console.log("Error status:", err.status);
-        console.log("Gemini failed:", err.message);
+        logError(err, "generateCategory");
         return "Uncategorized";
     }
 };
-// const checkModels = async () => {
-//     try {
-//         const models = await ai.models.list();
 
-//         for await (const model of models) {
-//             console.log(model.name, model.supportedActions);
-//         }
-
-//     } catch (err) {
-//         console.log(err.message);
-//     }
-// };
-
-// checkModels();
-generateCategory("Bought petrol").then(console.log);
 module.exports = { generateCategory };

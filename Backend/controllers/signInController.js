@@ -1,5 +1,7 @@
 const signInService = require("../services/signinService");
 const jwt = require("jsonwebtoken");
+const logError = require("../utils/errorLogger");
+
 const signInUser = async (req,res)=>{
     try{
         const {email,password} = req.body;
@@ -19,7 +21,7 @@ const signInUser = async (req,res)=>{
     });
     }
     catch(err){
-        console.log(err);
+        logError(err, signInUser);
         res.status(err.statusCode || 500).json({
             message : err.statusCode ? err.message: "Internal server error"
         });

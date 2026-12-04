@@ -4,11 +4,17 @@ import { useNavigate } from "react-router-dom";
 import getExpenseService from "../services/expenseGetService";
 import deleteExpenseService from "../services/expenseDeleteService";
 import expenseDownloadService from "../services/expenseDownlaodService"
+import Navbar from "../components/Navbar";
+import Sidebar from "../components/sidebar";
+import "../Styles/addExpense.css";
+
 
 function ViewReports() {
 
     
     const navigate = useNavigate();
+
+    const [isOpen, setIsOpen] = useState(false);
     const [downloading, setDownloading] = useState(false);
     const [downloadError, setDownloadError] = useState("");
     const [expenses, setExpenses] = useState([]);
@@ -202,9 +208,17 @@ function ViewReports() {
 
     return (
         <>
-            <div className="container mt-4">
+            <Navbar isOpen={isOpen} setIsOpen={setIsOpen} />
 
-                <h2 className="mb-4">View Reports</h2>
+            <div className="d-flex">
+
+                {isOpen && <Sidebar />}
+
+                <main className="flex-grow-1 main-content">
+
+                    <div className="container mt-4">
+
+                        <h2 className="mb-4">View Reports</h2>
                 <button
                     className="btn text-white mb-2"
                     style={{ backgroundColor: "#0284C7" }}
@@ -381,6 +395,10 @@ function ViewReports() {
 
                
 
+           
+
+            </div>
+            </main>
             </div>
         </>
     );

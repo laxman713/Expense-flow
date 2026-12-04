@@ -1,5 +1,5 @@
 const premiumService = require("../services/cashfreePaymentService");
-
+const logError = require("../utils/errorLogger");
 const premiumMiddleware = async (req, res, next) => {
     try {
         const userId = req.user.userId;
@@ -15,7 +15,8 @@ const premiumMiddleware = async (req, res, next) => {
         next();
 
     } catch (err) {
-        console.log(err);
+        logError(err, premiumMiddleware);
+
 
         return res.status(500).json({
             message: "Unable to verify premium status"

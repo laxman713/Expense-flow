@@ -1,5 +1,5 @@
 const leadBoardService = require("../services/leadBoardService");
-
+const logError = require("../utils/errorLogger");
 const leadBoardController = async (req, res) => {
     try {
         const controllerFun = await leadBoardService();
@@ -10,7 +10,7 @@ const leadBoardController = async (req, res) => {
         });
 
     } catch (err) {
-        console.log(err);
+        logError(err, leadBoardController);
 
         return res.status(500).json({
             message: "Unable to fetch leaderboard"

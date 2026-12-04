@@ -1,4 +1,5 @@
 const delService = require("../services/expensDelService");
+const logError = require("../utils/errorLogger");
 
 const delController = async (req, res) => {
     try {
@@ -18,7 +19,7 @@ const delController = async (req, res) => {
         });
 
     } catch (err) {
-        console.log(err);
+        logError(err, delController);
 
         return res.status(500).json({
             message: "Failed to delete expense"

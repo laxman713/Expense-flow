@@ -1,5 +1,5 @@
 const expenseGet = require("../services/expenseGetService");
-
+const logError = require("../utils/errorLogger");
 const expenseGetController = async (req, res) => {
     try {
         const userId = req.user.userId;
@@ -33,8 +33,7 @@ const expenseGetController = async (req, res) => {
 }
 
     } catch (error) {
-        console.log("Error fetching expenses:", error);
-
+logError(error,expenseGetController);
         res.status(500).json({
             message: "Failed to retrieve expenses"
         });

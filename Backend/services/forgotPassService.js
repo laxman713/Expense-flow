@@ -4,6 +4,7 @@ const forgotPasswordTable = require("../createTables/forgotPassword");
 const sequelize = require("../model/db-connection");
 // const emailService = require("./emailService");
 const sendEmail = require("./emailService");
+const logError = require("../utils/errorLogger");
 
 
 const findUser = async (email, transaction) => {
@@ -81,7 +82,8 @@ const forgotPassword = async (email) => {
     }
 
     catch (err) {
-        console.log(err);
+        logError(err, forgotPassword);
+
         await transaction.rollback();
         throw err;
     }

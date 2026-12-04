@@ -1,5 +1,5 @@
 const expenseUpdateService = require("../services/expensePutService");
-
+const logError = require("../utils/errorLogger");
 const expensePutController = async (req, res) => {
     try {
         const updatedData = req.body;
@@ -20,7 +20,8 @@ const expensePutController = async (req, res) => {
         });
 
     } catch (err) {
-        console.log(err);
+        logError(err, expensePutController);
+
 
         return res.status(500).json({
             message: "Failed to update expense"

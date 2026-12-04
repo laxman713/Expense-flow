@@ -1,4 +1,5 @@
 const userServices = require("../services/userServices");
+const logError = require("../utils/errorLogger");
 
 const userPost =async (req,res)=>{
     try{
@@ -9,7 +10,7 @@ const userPost =async (req,res)=>{
          user
      })
     }catch (err) {
-    console.log("Signup error:", err);
+        logError(err, userPost);
 
     if (err.name === "SequelizeUniqueConstraintError") {
         return res.status(409).json({

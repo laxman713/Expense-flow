@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const logError = require("../utils/errorLogger");
 
 const authMiddleware = (req, res, next) => {
     try {
@@ -28,6 +29,8 @@ const authMiddleware = (req, res, next) => {
         next();
 
     } catch (err) {
+        logError(err, authMiddleware);
+
         return res.status(401).json({
             message: "Invalid or expired token"
         });

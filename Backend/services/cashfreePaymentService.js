@@ -1,5 +1,5 @@
 const { userTable } = require( "../createTables/assosiactions");
-
+const logError = require("../utils/errorLogger");
 const getPremiumStatus = async(userId)=>{
     try{
 
@@ -7,7 +7,8 @@ const getPremiumStatus = async(userId)=>{
         return user.isPremium;
 
     }catch(err){
-        console.log(err);
+        logError(err, getPremiumStatus);
+
     }
 }
 

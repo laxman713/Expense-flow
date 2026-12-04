@@ -1,17 +1,41 @@
+
 const express = require('express');
 const app = express();
 require("dotenv").config();
 const path = require('path');
+const fs = require('fs');
 const cors = require("cors");
+const morgan = require("morgan");
 const sequelize = require("./model/db-connection");
 require("./createTables/UsersTable")
 require("./createTables/expenseTable")
 require("./createTables/assosiactions")
 require("./createTables/orders");
 require("./services/emailService");
+app.use(morgan("dev"));
+
+const accessLogStream = fs.createWriteStream(
+    path.join(__dirname,"access.log"),
+    {
+        flags: "a"
+    }
+)
+
+morgan.token("safe-url", function (req) {
+    return req.originalUrl.split("?")[0];
+});
+
+app.use(morgan(
+    ':date[iso] :method :safe-url :status :response-time ms',
+    {
+        stream: accessLogStream
+    }
+));
+
+
+
 const expenseRoutes = require("./routes/expenseRoute");
 const paymentRoutes = require("./routes/paymentRoutes");
-
 const userRoute = require("./routes/userRoutes")
 const signInRoute = require("./routes/signInRoute")
 const leadBoardRoutes = require("./routes/leadBoardRoute");
@@ -37,7 +61,6 @@ app.get("/{*splat}", (req, res) => {
         path.join(__dirname, "../frontend/dist/index.html")
     );
 });
-
 
 sequelize.sync().then(()=>{
 app.listen(3000,()=>{

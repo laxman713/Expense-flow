@@ -1,7 +1,7 @@
 const expenseDownload = require("../services/expenseDownloadService");;
 
 const expenseDownloadController = async (req, res) => {
-
+    const logError = require("../utils/errorLogger");
     try {
 
         const userId = req.user.userId;
@@ -46,7 +46,7 @@ const expenseDownloadController = async (req, res) => {
         res.status(200).send(csv);
     } catch (err) {
 
-        console.log(err);
+        logError(err,expenseDownloadController)
 
         res.status(500).json({
             message: "Failed to download expenses"

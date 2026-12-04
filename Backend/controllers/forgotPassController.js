@@ -1,5 +1,5 @@
 const forgotPassword = require("../services/forgotPassService");
-
+const logError = require("../utils/errorLogger");
 const forgotPasswordController = async(req,res)=>{
     try{
 
@@ -17,7 +17,7 @@ const forgotPasswordController = async(req,res)=>{
 
 
     }catch(err){
-        console.error("Password reset request failed");
+        logError(err, forgotPasswordController);
 
         return res.status(200).json({
             message: " user is not registered, If an account exists with this email, a password reset link will be sent."

@@ -3,6 +3,8 @@ const forgotPasswordTable = require("../createTables/forgotPassword");
 const userTable = require("../createTables/UsersTable");
 const bcrypt = require("bcrypt");
 const sequelize = require("../model/db-connection");
+const logError = require("../utils/errorLogger");
+
 
 const validateToken = (resetRecord) => {
 
@@ -70,6 +72,8 @@ const resetPassword = async (token, password) => {
        await transaction.commit();
        return true;
    }catch(err){
+       logError(err, resetPassword);
+
        await transaction.rollback();
        throw err;
    }

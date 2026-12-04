@@ -1,5 +1,5 @@
 const nodemailer = require("nodemailer");
-
+const logError = require("../utils/errorLogger");
 const transport = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT),
@@ -15,6 +15,7 @@ const transport = nodemailer.createTransport({
 
 
 
+
   const sendEmail = async(email,subject,message)=>{
     try{
      const response = await  transport.sendMail({
@@ -23,11 +24,11 @@ const transport = nodemailer.createTransport({
          subject: subject,
          text:message
        });
-       console.log(response);
+      //  console.log(response);
       
       }
       catch(err){
-        console.log(err);
+      logError(err, sendEmail);
         throw err;
       }
   }

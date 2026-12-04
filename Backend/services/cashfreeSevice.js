@@ -1,5 +1,5 @@
 const { Cashfree, CFEnvironment } = require("cashfree-pg");
-
+const logError = require("../utils/errorLogger");
 const cashfree = new Cashfree(
     CFEnvironment.SANDBOX,
     process.env.CASHFREE_APP_ID,
@@ -36,7 +36,8 @@ var request = {
 const response = await cashfree.PGCreateOrder(request);
 return response.data;
    }catch(err){
-    console.log(err.response?.data || err.message);
+       logError(err, createOrder);
+
     throw err;
    }
 }
@@ -47,7 +48,8 @@ const verifyPayment = async (orderId) => {
         return response.data;
 
     } catch (err) {
-        console.log(err.response?.data || err.message);
+        logError(err, verifyPayment);
+
         throw err;
     }
 };

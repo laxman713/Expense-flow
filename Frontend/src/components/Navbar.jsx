@@ -26,7 +26,6 @@ function Navbar({ isOpen, setIsOpen }) {
                     }
                 }
             );
-           console.log("Premium API response:", response.data);
 
             setIsPremium(response.data.isPremium);
 

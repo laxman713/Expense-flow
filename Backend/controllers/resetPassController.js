@@ -1,4 +1,5 @@
 const resetPass = require("../services/resetPassService");
+const logError = require("../utils/errorLogger");
 
 console.log("Reset password controller called");
 const resetPassController = async (req, res) => {
@@ -19,7 +20,8 @@ try{
         message: "Password reset successfully"
     });
 }catch(err){
-    console.log(err)
+    logError(err, resetPassController);
+
 }
 
 };
