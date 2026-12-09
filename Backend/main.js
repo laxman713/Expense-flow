@@ -63,7 +63,7 @@ app.get("/{*splat}", (req, res) => {
 });
 
 sequelize.sync().then(()=>{
-app.listen(3000,()=>{
+    app.listen(process.env.PORT,()=>{
     console.log("Server is running on localhost:3000")
 })
 })
