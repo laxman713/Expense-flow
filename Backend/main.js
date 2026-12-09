@@ -58,7 +58,7 @@ app.use("/expenses", leadBoardRoutes);
 // React Router fallback last
 app.get("/{*splat}", (req, res) => {
     res.sendFile(
-        path.join(__dirname, "../rontend/dist/index.html")
+        path.join(__dirname, "../Frontend/dist/index.html")
     );
 });
 
