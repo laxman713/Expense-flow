@@ -72,7 +72,7 @@ function Signin() {
         try {
 
             const response = await axios.post(
-                "http://localhost:3000/expenses/users/forgot-password",
+                "/expenses/users/forgot-password",
                 {
                     email: email
                 }

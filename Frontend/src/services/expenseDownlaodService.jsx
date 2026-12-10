@@ -6,7 +6,7 @@ const expenseDownloadService = async (year, month) => {
     const token = sessionStorage.getItem("token");
 
     const response = await axios.get(
-        "http://localhost:3000/expenses/download",
+        "/expenses/download",
         {
             headers: {
                 Authorization: `Bearer ${token}`

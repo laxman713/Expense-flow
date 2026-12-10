@@ -26,7 +26,7 @@ function ResetPassword() {
             return;
         }
         try{
-            const response =await axios.post("http://localhost:3000/expenses/users/reset-password",{
+            const response =await axios.post("/expenses/users/reset-password",{
                 token: token,
                 password: newPassword
             })

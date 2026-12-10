@@ -19,7 +19,7 @@ function Navbar({ isOpen, setIsOpen }) {
             }
 
             const response = await axios.get(
-                "http://localhost:3000/expenses/payments/users/premium-status",
+                "/expenses/payments/users/premium-status",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -59,7 +59,7 @@ function Navbar({ isOpen, setIsOpen }) {
     return;
   }
 
-  const response = await axios.post("http://localhost:3000/expenses/payments/create-order",{
+  const response = await axios.post("/expenses/payments/create-order",{
     customerPhone:customerPhone
   },
   {
@@ -84,7 +84,7 @@ let checkoutOptions = {
     const orderId = response.data.order_id;
 
 const verificationResponse = await axios.get(
-    `http://localhost:3000/expenses/payments/verify/${orderId}`,
+    `/expenses/payments/verify/${orderId}`,
     {
         headers: {
             Authorization: `Bearer ${token}`

@@ -3,7 +3,7 @@ import axios from "axios";
 const expenseUpdateService =async (expenseId,updatedData)=>{
       const token = sessionStorage.getItem("token");
 
-    const repsonse =await axios.put(`http://localhost:3000/expenses/update/${expenseId}`,
+    const repsonse =await axios.put(`/expenses/update/${expenseId}`,
         updatedData,
         {
             headers:{

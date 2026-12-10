@@ -55,7 +55,7 @@ const forgotPassword = async (email) => {
 
 
         const token = crypto.randomUUID();
-         resetLink = `http://localhost:3000/reset-password/${token}`;
+         resetLink = `/reset-password/${token}`;
         const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
         const expireAt = new Date(Date.now() + 15 * 60 * 1000);
 
