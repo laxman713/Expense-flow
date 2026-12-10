@@ -125,18 +125,8 @@ async function handleSubmit(e) {
                                                 />
                                             </div>
                                             <br></br>
-                                            <label className="form-label">Confirm your password:  </label>
-                                            <div className="input-group">
-                                                <span className="input-group-text">
-                                                    <i className="bi bi-eye-slash"></i>
-                                                </span>
-                                                <input
-                                                    type="password"
-                                                    className="form-control"
-                                                    placeholder="Re enter your password"
-                                                />
-                                            </div>
-                                            <br></br>
+                                          
+                                            
                                             <button type="submit" className="btn signup-btn w-100 ">
                                                 <i className="bi bi-person-plus me-2" ></i>
                                                 Create Account
