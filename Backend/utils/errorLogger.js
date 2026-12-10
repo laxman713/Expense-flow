@@ -20,6 +20,7 @@ const logError = (err, location) => {
 Date: ${date}
 Location: ${location}
 Error: ${err.name}
+Message: ${err.message}
 Code: ${err.code || "Unknown"}
 Status: ${err.response?.status || "Not available"}
 Message: ${err.message}
