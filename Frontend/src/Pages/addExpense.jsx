@@ -63,13 +63,13 @@ function AddExpense() {
       
     const location = useLocation();
     const editExpense = location.state?.expense;
-    console.log("Expense recieved for editing:", editExpense)
+    // console.log("Expense recieved for editing:", editExpense)
 
 
     function handleChange(e) {
         const { name, value } = e.target;
 
-        console.log("Changed field:", name, "Value:", value);
+        // console.log("Changed field:", name, "Value:", value);
 
         setExpense((prev) => ({
             ...prev,
@@ -101,7 +101,7 @@ function AddExpense() {
     async function handleForm(e) {
         e.preventDefault();
 
-        console.log(expense);
+        // console.log(expense);
 
         const token = sessionStorage.getItem("token");
 
@@ -113,14 +113,14 @@ function AddExpense() {
         try {
             if(editExpense){
                 console.log("Updating expense ID:", editExpense.id);
-    console.log("Updated data:", expense);
+    // console.log("Updated data:", expense);
        const result = await expenseUpdateService(editExpense.id,expense);
        console.log("Update API response:", result);
        alert("Expense updated successfully");
             }else{
                 const result = await addExpense(expense, token);
            
-            console.log(result.message);
+            // console.log(result.message);
             alert("Expense added successfully");
 
             // Reset form and refresh date/time
