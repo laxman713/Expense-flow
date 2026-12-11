@@ -186,7 +186,7 @@ function ViewReports() {
 
             if (err.response?.status === 403) {
 
-                setDownloadError("Downloading reports is a premium feature.");
+                alert("Please buy Premium to download expense reports.");
 
             } else if (err.response?.status === 401) {
 

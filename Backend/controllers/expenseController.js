@@ -9,7 +9,7 @@ const expenseControllerfun = async (req,res)=>{
    console.log("Request body:", req.body);
 console.log("Title from controller:", title);
     try{
-    const insertQuery =await expenseServices.insertExpense(title,amount,category,date,time,description,userId);
+    const insertQuery =await expenseServices.insertExpense(title,amount,category,date,time,description,userId,location);
     if(!insertQuery){
        return res.status(404).json({
             message:"insertion failed",
