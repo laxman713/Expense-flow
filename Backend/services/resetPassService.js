@@ -33,7 +33,7 @@ const resetPassword = async (token, password) => {
     })
     
     validateToken(resetRecord)
-
+    
     const userId = resetRecord.userId;
 
 
