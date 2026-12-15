@@ -124,7 +124,7 @@ function Signin() {
                         className="small"
                         style={{ color: "#CBD5E1" }}
                     >
-                        -Track • Manage • Grow-
+                        Track • Manage • Grow
                     </span>
 
                 </div>
